@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PENDEKAR KATA HUBUNG: LAGENDA LIMA BERSAUDARA</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel Decorative, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --obsidian: #0c0806;
+      --crimson: #dc2626;
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --emerald: #10b981;
+      --parchment: #fef3c7;
+      --level-accent: #fbbf24;
+      --level-glow: rgba(251, 191, 36, 0.35);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--obsidian);
+      color: #fef3c7;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-epic {
+      font-family: 'Cinzel Decorative', serif;
+    }
+
+    .font-mono-hud {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Full-screen animated Songket & Embers canvas */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Confetti / Golden Ember overlay canvas */
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    /* Royal Obsidian & Antique Gold Panel */
+    .royal-panel {
+      position: relative;
+      background: linear-gradient(160deg, rgba(28, 17, 12, 0.92), rgba(14, 9, 7, 0.95));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(217, 119, 6, 0.38);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(251, 191, 36, 0.14);
+    }
+
+    .royal-panel::before,
+    .royal-panel::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+    }
+
+    .royal-panel::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--level-accent);
+      border-left: 2px solid var(--level-accent);
+      border-top-left-radius: 14px;
+    }
+
+    .royal-panel::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--level-accent);
+      border-right: 2px solid var(--level-accent);
+      border-bottom-right-radius: 14px;
+    }
+
+    /* Level Themes */
+    body.lvl-tahap1 {
+      --level-accent: #10b981;
+      --level-glow: rgba(16, 185, 129, 0.35);
+    }
+    body.lvl-tahap2 {
+      --level-accent: #f59e0b;
+      --level-glow: rgba(245, 158, 11, 0.35);
+    }
+    body.lvl-tahap3 {
+      --level-accent: #ef4444;
+      --level-glow: rgba(239, 68, 68, 0.38);
+    }
+    body.lvl-bonus {
+      --level-accent: #fbbf24;
+      --level-glow: rgba(251, 191, 36, 0.55);
+    }
+
+    /* Option Buttons */
+    .weapon-btn {
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(180deg, rgba(41, 24, 17, 0.85), rgba(24, 14, 10, 0.95));
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+    .weapon-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--level-accent);
+      box-shadow: 0 0 22px var(--level-glow);
+      background: linear-gradient(180deg, rgba(62, 35, 23, 0.95), rgba(32, 18, 12, 0.98));
+    }
+    .weapon-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .weapon-btn.state-correct {
+      background: rgba(6, 78, 59, 0.72) !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.45) !important;
+      color: #a7f3d0 !important;
+    }
+    .weapon-btn.state-wrong {
+      background: rgba(127, 29, 29, 0.35) !important;
+      border-color: rgba(220, 38, 38, 0.65) !important;
+      color: #fca5a5 !important;
+      opacity: 0.52;
+      text-decoration: line-through;
+    }
+
+    /* Blank Slot Styling */
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 112px;
+      padding: 2px 14px;
+      margin: 0 4px;
+      border-bottom: 2px dashed var(--level-accent);
+      background: rgba(12, 8, 6, 0.9);
+      border-radius: 8px;
+      color: var(--level-accent);
+      font-weight: 800;
+      transition: all 0.3s ease;
+    }
+    .blank-slot.filled-correct {
+      border-bottom: 2px solid #10b981;
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+    }
+    .blank-slot.filled-reveal {
+      border-bottom: 2px solid #fbbf24;
+      background: rgba(251, 191, 36, 0.22);
+      color: #fde68a;
+    }
+
+    /* Duel Arena Animations */
+    @keyframes heroStrike {
+      0% { transform: translateX(0) rotate(0deg); }
+      35% { transform: translateX(58px) rotate(8deg) scale(1.06); }
+      65% { transform: translateX(42px) rotate(-4deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+    @keyframes enemyHit {
+      0%, 100% { transform: translateX(0); filter: brightness(1); }
+      25% { transform: translateX(14px) rotate(6deg); filter: brightness(2.2) drop-shadow(0 0 14px #ef4444); }
+      55% { transform: translateX(-8px) rotate(-3deg); }
+    }
+    @keyframes heroShieldParry {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-14px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-8px); }
+      80% { transform: translateX(5px); }
+    }
+    @keyframes enemyLunge {
+      0% { transform: translateX(0); }
+      40% { transform: translateX(-48px) scale(1.05); }
+      100% { transform: translateX(0); }
+    }
+    @keyframes slashFlash {
+      0% { opacity: 0; transform: scale(0.5) rotate(-25deg); }
+      30% { opacity: 1; transform: scale(1.15) rotate(0deg); }
+      100% { opacity: 0; transform: scale(1.3) rotate(15deg); }
+    }
+    @keyframes bonusUnlockPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.35); }
+      50% { box-shadow: 0 0 42px rgba(251, 191, 36, 0.85); }
+    }
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim-hero-strike { animation: heroStrike 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-enemy-hit { animation: enemyHit 0.55s ease-out; }
+    .anim-hero-parry { animation: heroShieldParry 0.5s ease-in-out; }
+    .anim-enemy-lunge { animation: enemyLunge 0.5s ease-out; }
+    .anim-slash { animation: slashFlash 0.55s ease-out forwards; }
+    .anim-bonus-glow { animation: bonusUnlockPulse 2.4s infinite ease-in-out; }
+    .animate-reveal { animation: slideFadeIn 0.32s ease-out forwards; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(12, 8, 6, 0.8); }
+    ::-webkit-scrollbar-thumb { background: rgba(180, 83, 9, 0.55); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(245, 158, 11, 0.75); }
+  </style>
+</head>
+<body class="lvl-tahap1 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Animated Songket & Ember Background Canvas -->
+  <canvas id="bgCanvas"></canvas>
+  <!-- Celebration Particles Canvas -->
+  <canvas id="celebrationCanvas" class="hidden"></canvas>
+
+  <!-- Main Layout Wrapper -->
+  <div class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- Top Royal HUD Bar -->
+    <header class="w-full border-b border-amber-800/45 bg-stone-950/85 backdrop-blur-md sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Crest & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 via-amber-600 to-red-800 flex items-center justify-center shadow-lg shadow-amber-600/25 border border-amber-300/40 shrink-0">
+            <!-- Traditional Keris SVG Emblem -->
+            <svg class="w-6 h-6 text-amber-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.5 3.5L19 8l-2 2-1.5-1.5-2.5 2.5 1 2-2.5 2.5 1 2-3.5 3.5-3 1 1-3 3.5-3.5 2 1 2.5-2.5-1-2 2.5-2.5L12.5 5.5l2-2z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-epic text-sm sm:text-base md:text-lg font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-red-400 leading-tight">
+              PENDEKAR KATA HUBUNG
+            </h1>
+            <p class="text-[11px] text-amber-300/75 tracking-wider uppercase font-semibold">Lagenda Lima Bersaudara</p>
+          </div>
+        </div>
+
+        <!-- Status Badges & Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Cloud / Local Storage Sync Badge -->
+          <span id="syncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-stone-900/90 border border-amber-800/50 text-amber-100/90">
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="syncText">Simpanan Tempatan</span>
+          </span>
+
+          <!-- Google Sheets Teacher Monitor Badge -->
+          <span id="sheetBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-stone-900/90 border border-amber-800/50 text-amber-100/90">
+            <span id="sheetDot" class="w-2 h-2 rounded-full bg-stone-400"></span>
+            <span id="sheetText">Mod Latihan</span>
+          </span>
+
+          <!-- Sound Mute Toggle -->
+          <button id="muteBtn" type="button" title="Tukar Bunyi Gamelan & Senjata" class="p-2 rounded-xl bg-stone-900/90 hover:bg-stone-800 border border-amber-700/50 text-amber-200 transition">
+            <svg id="soundOnIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+            </svg>
+            <svg id="soundOffIcon" class="w-4 h-4 hidden text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+            </svg>
+          </button>
+
+          <!-- Active Warrior HUD -->
+          <div id="warriorHud" class="hidden items-center gap-2 pl-2 border-l border-amber-800/60">
+            <div class="text-right hidden sm:block">
+              <div id="hudName" class="text-xs font-bold text-amber-200 leading-tight"></div>
+              <div id="hudClass" class="text-[11px] text-amber-400/80 leading-tight"></div>
+            </div>
+            <button id="switchUserBtn" type="button" class="px-3 py-1.5 rounded-xl bg-red-950/80 hover:bg-red-900 border border-amber-600/50 text-xs font-bold text-amber-100 transition">
+              Tukar Pengguna
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-6 sm:py-8 flex flex-col justify-center">
+
+      <!-- ========================================================= -->
+      <!-- SCREEN 1: PENDAFTARAN PAHLAWAN (LOGIN)                    -->
+      <!-- ========================================================= -->
+      <section id="loginScreen" class="w-full max-w-lg mx-auto animate-reveal">
+        <div class="royal-panel rounded-2xl p-6 sm:p-8">
+          <div class="text-center mb-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-red-950/80 text-amber-300 border border-amber-500/40 mb-3">
+              <span>Kesultanan Melayu Melaka</span>
+            </div>
+            <h2 class="font-epic text-2xl sm:text-3xl font-black text-amber-200 mb-2">
+              Pendaftaran Pahlawan
+            </h2>
+            <p class="text-sm text-amber-100/80 leading-relaxed">
+              Sertai Hang Tuah, Hang Jebat, Hang Kasturi, Hang Lekir, dan Hang Lekiu mempertahankan kedaulatan bahasa!
+            </p>
+          </div>
+
+          <form id="loginForm" class="space-y-4">
+            <div>
+              <label for="inputName" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+                Nama Murid
+              </label>
+              <input
+                id="inputName"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Contoh: Muhammad Amirul"
+                class="w-full px-4 py-3 rounded-xl bg-stone-950/90 border border-amber-700/50 text-amber-50 placeholder-stone-500 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/25 transition"
+              />
+            </div>
+
+            <div>
+              <label for="inputClass" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+                Kelas
+              </label>
+              <input
+                id="inputClass"
+                type="text"
+                required
+                placeholder="Contoh: 5 Bestari"
+                class="w-full px-4 py-3 rounded-xl bg-stone-950/90 border border-amber-700/50 text-amber-50 placeholder-stone-500 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/25 transition"
+              />
+            </div>
+
+            <div id="loginError" class="hidden text-xs font-semibold text-red-200 bg-red-950/75 border border-red-500/50 rounded-xl px-3.5 py-2.5"></div>
+
+            <button
+              id="loginSubmitBtn"
+              type="submit"
+              disabled
+              class="w-full py-3.5 px-6 rounded-xl font-epic font-bold text-sm uppercase tracking-wider text-stone-950 bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-amber-600/25 transition transform hover:-translate-y-0.5 active:translate-y-0"
+            >
+              Mula / Sambung Pertarungan
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SCREEN 2: PILIHAN GELANGGANG & UJIAN KERIS TAMING SARI    -->
+      <!-- ========================================================= -->
+      <section id="arenaSelectScreen" class="hidden w-full animate-reveal space-y-6">
+        <!-- Welcome-Back Resume Banner -->
+        <div id="resumeBanner" class="hidden royal-panel rounded-2xl p-5 sm:p-6 border-amber-400/60 bg-gradient-to-r from-red-950/60 to-amber-950/50">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                Pertarungan Belum Selesai
+              </div>
+              <h3 class="font-epic text-lg font-bold text-amber-100" id="resumeTitle">Selamat Kembali, Pahlawan!</h3>
+              <p class="text-sm text-amber-200/85" id="resumeDesc">Anda sedang bertarung di gelanggang.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button id="resumeBattleBtn" type="button" class="px-5 py-2.5 rounded-xl font-epic text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-amber-400 to-yellow-500 text-stone-950 hover:from-amber-300 hover:to-yellow-400 shadow-lg shadow-amber-500/25 transition">
+                Sambung Pertarungan
+              </button>
+              <button id="dismissResumeBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-stone-900 hover:bg-stone-800 text-amber-200 border border-amber-700/50 transition">
+                Pilih Gelanggang
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mastery Progress Bar for Bonus Unlock -->
+        <div class="royal-panel rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-amber-400 font-bold text-sm">⚔️</span>
+              <span id="masteryLabel" class="font-mono-hud text-xs sm:text-sm font-bold text-amber-200">
+                Penguasaan Pahlawan: 0/3 Tahap Dikuasai
+              </span>
+            </div>
+            <span class="text-xs text-amber-300/80">Capai sekurang-kurangnya <strong>700 mata</strong> dalam setiap tahap untuk membuka Tahap Bonus</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-stone-950 border border-amber-800/50 overflow-hidden p-0.5">
+            <div id="masteryBarFill" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-amber-400 to-yellow-300 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 3 Main Arena Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Tahap 1: Gelanggang Pendekar Muda -->
+          <div class="royal-panel rounded-2xl p-5 flex flex-col justify-between border-emerald-600/40 hover:border-emerald-400/80 transition">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono-hud font-bold uppercase tracking-wider bg-emerald-950/90 text-emerald-300 border border-emerald-500/40">
+                  Tahap 1 • Hang Lekir & Lekiu
+                </span>
+                <span id="status_tahap1" class="text-xs font-semibold text-stone-400">Belum Mula</span>
+              </div>
+              <h3 class="font-epic text-lg font-bold text-emerald-300 mb-1.5">Gelanggang Pendekar Muda</h3>
+              <p class="text-xs text-amber-100/75 leading-relaxed mb-4">
+                Kata Hubung Gabungan & Pancangan: <strong class="text-emerald-200">dan, tetapi, atau, kerana, lalu, sambil, supaya, kecuali, serta, apabila</strong>.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs bg-stone-950/80 rounded-xl px-3 py-2 border border-amber-900/40">
+                <span class="text-amber-200/70">Skor Terbaik</span>
+                <span id="best_tahap1" class="font-mono-hud font-bold text-emerald-300">0 / 1000</span>
+              </div>
+              <button onclick="startNewLevel('tahap1')" type="button" class="w-full py-2.5 rounded-xl font-epic text-xs font-bold uppercase tracking-wider bg-emerald-600/25 hover:bg-emerald-500 text-emerald-200 hover:text-stone-950 border border-emerald-400/50 transition">
+                Masuk Gelanggang
+              </button>
+            </div>
+          </div>
+
+          <!-- Tahap 2: Benteng Laksamana -->
+          <div class="royal-panel rounded-2xl p-5 flex flex-col justify-between border-amber-600/40 hover:border-amber-400/80 transition">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono-hud font-bold uppercase tracking-wider bg-amber-950/90 text-amber-300 border border-amber-500/40">
+                  Tahap 2 • Hang Kasturi
+                </span>
+                <span id="status_tahap2" class="text-xs font-semibold text-stone-400">Belum Mula</span>
+              </div>
+              <h3 class="font-epic text-lg font-bold text-amber-300 mb-1.5">Benteng Laksamana</h3>
+              <p class="text-xs text-amber-100/75 leading-relaxed mb-4">
+                Kata Hubung Keterangan & Pertentangan: <strong class="text-amber-200">manakala, sementara, walaupun, sehingga, sekiranya, sungguhpun, setelah, agar, sebelum, selagi</strong>.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs bg-stone-950/80 rounded-xl px-3 py-2 border border-amber-900/40">
+                <span class="text-amber-200/70">Skor Terbaik</span>
+                <span id="best_tahap2" class="font-mono-hud font-bold text-amber-300">0 / 1000</span>
+              </div>
+              <button onclick="startNewLevel('tahap2')" type="button" class="w-full py-2.5 rounded-xl font-epic text-xs font-bold uppercase tracking-wider bg-amber-500/25 hover:bg-amber-400 text-amber-200 hover:text-stone-950 border border-amber-400/50 transition">
+                Pertahan Benteng
+              </button>
+            </div>
+          </div>
+
+          <!-- Tahap 3: Puncak Panglima Agung -->
+          <div class="royal-panel rounded-2xl p-5 flex flex-col justify-between border-red-600/40 hover:border-red-400/80 transition">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono-hud font-bold uppercase tracking-wider bg-red-950/90 text-red-300 border border-red-500/40">
+                  Tahap 3 • Hang Jebat & Tuah
+                </span>
+                <span id="status_tahap3" class="text-xs font-semibold text-stone-400">Belum Mula</span>
+              </div>
+              <h3 class="font-epic text-lg font-bold text-red-400 mb-1.5">Puncak Panglima Agung</h3>
+              <p class="text-xs text-amber-100/75 leading-relaxed mb-4">
+                Kata Hubung Berpasangan & Bahasa Baku Tinggi: <strong class="text-red-200">bukan sahaja ... malah, kian ... kian, sungguhpun ... namun, semakin ... semakin, jangankan ... pun, walhal, kendatipun, tatkala, lantaran, meskipun</strong>.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs bg-stone-950/80 rounded-xl px-3 py-2 border border-amber-900/40">
+                <span class="text-amber-200/70">Skor Terbaik</span>
+                <span id="best_tahap3" class="font-mono-hud font-bold text-red-300">0 / 1000</span>
+              </div>
+              <button onclick="startNewLevel('tahap3')" type="button" class="w-full py-2.5 rounded-xl font-epic text-xs font-bold uppercase tracking-wider bg-red-600/25 hover:bg-red-500 text-red-200 hover:text-stone-950 border border-red-400/50 transition">
+                Daki Puncak
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tahap Bonus: Ujian Keris Taming Sari -->
+        <div id="bonusCard" class="royal-panel rounded-2xl p-5 sm:p-6 border-amber-400/60 bg-gradient-to-r from-stone-950/95 via-red-950/40 to-amber-950/50 transition">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div class="space-y-2 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span id="bonusSealBadge" title="Meterai Diraja" class="cursor-pointer select-none inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono-hud font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/50">
+                  <svg id="bonusLockIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                  <span id="bonusBadgeText">Tahap Bonus • Terkunci</span>
+                </span>
+                <span id="best_bonus" class="text-xs font-mono-hud font-bold text-amber-300">Skor Terbaik: 0 / 1000</span>
+              </div>
+              <h3 class="font-epic text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-500">
+                Ujian Keris Taming Sari
+              </h3>
+              <p class="text-xs sm:text-sm text-amber-100/80 leading-relaxed">
+                Kisah epik Lima Bersaudara di Melaka! Menguji kata hubung darjat tertinggi: <strong class="text-amber-300">justeru, padahal, sebaik-baik sahaja, andai kata, baik ... mahupun, biarpun, malahan, sedangkan, sementelahan, demi</strong>.
+              </p>
+            </div>
+
+            <div class="shrink-0">
+              <button
+                id="startBonusBtn"
+                type="button"
+                disabled
+                onclick="startNewLevel('bonus')"
+                class="w-full md:w-auto px-6 py-3.5 rounded-xl font-epic text-xs sm:text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-stone-950 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-amber-500/25 transition"
+              >
+                Meterai Terkunci (0/3)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SCREEN 3: GELANGGANG PERTARUNGAN (GAMEPLAY)               -->
+      <!-- ========================================================= -->
+      <section id="gameScreen" class="hidden w-full animate-reveal space-y-4">
+
+        <!-- Top Battle HUD -->
+        <div class="royal-panel rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button id="backToArenasBtn" type="button" class="px-3 py-1.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-amber-700/50 text-xs font-bold text-amber-200 transition">
+              &larr; Gelanggang
+            </button>
+            <div>
+              <div id="gameLevelTitle" class="font-epic text-xs sm:text-sm font-bold text-amber-300 tracking-wide">Gelanggang Pendekar Muda</div>
+              <div id="gameProgressText" class="text-xs text-amber-100/75 font-mono-hud">Soalan 1 / 10</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="text-center">
+              <div class="text-[10px] uppercase tracking-wider text-amber-300/70 font-bold">Kombo</div>
+              <div id="gameCombo" class="font-mono-hud text-sm sm:text-base font-extrabold text-amber-400">x0</div>
+            </div>
+            <div class="text-center">
+              <div class="text-[10px] uppercase tracking-wider text-amber-300/70 font-bold">Markah</div>
+              <div id="gameScore" class="font-mono-hud text-sm sm:text-base font-extrabold text-white">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Warrior Duel Stage -->
+        <div class="royal-panel rounded-2xl p-4 sm:p-5 overflow-hidden">
+          <!-- Health / Stamina Bars -->
+          <div class="grid grid-cols-2 gap-4 mb-3">
+            <!-- Hero Stamina -->
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                <span id="heroStageName" class="text-amber-300">Hang Tuah & Lima Bersaudara</span>
+                <span id="heroHpText" class="font-mono-hud text-emerald-300">100%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-stone-950 border border-amber-700/40 overflow-hidden">
+                <div id="heroHpBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- Opponent Stamina -->
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                <span id="enemyStageName" class="text-red-300">Pendekar Lawan</span>
+                <span id="enemyHpText" class="font-mono-hud text-red-300">100%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-stone-950 border border-red-800/40 overflow-hidden">
+                <div id="enemyHpBar" class="h-full rounded-full bg-gradient-to-r from-red-600 to-amber-500 transition-all duration-500 ml-auto" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated SVG Arena Canvas -->
+          <div class="relative w-full h-32 sm:h-36 rounded-xl bg-gradient-to-b from-stone-950/90 via-red-950/25 to-stone-900/90 border border-amber-800/35 flex items-center justify-between px-4 sm:px-12 overflow-hidden">
+            <!-- Decorative Arena Moon & Pillars -->
+            <div class="absolute inset-0 pointer-events-none opacity-25 flex items-center justify-center">
+              <div class="w-28 h-28 rounded-full bg-amber-400/30 blur-xl"></div>
+            </div>
+
+            <!-- Left Fighter: Hang Tuah (Golden Keris Aura) -->
+            <div id="heroSprite" class="relative z-10 flex flex-col items-center">
+              <svg class="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_0_14px_rgba(251,191,36,0.55)]" viewBox="0 0 120 120" fill="none">
+                <!-- Golden Aura Ring -->
+                <circle cx="52" cy="64" r="36" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6" />
+                <!-- Tanjak (Traditional Malay Headgear) -->
+                <path d="M36 34 L52 16 L68 34 L58 38 L46 38 Z" fill="#d97706" stroke="#fef3c7" stroke-width="1.5" />
+                <path d="M44 26 L52 12 L60 26 Z" fill="#fbbf24" />
+                <!-- Head -->
+                <circle cx="52" cy="44" r="10" fill="#fde68a" />
+                <!-- Baju Melayu & Sampin -->
+                <path d="M36 56 L68 56 L72 86 L32 86 Z" fill="#991b1b" stroke="#fbbf24" stroke-width="1.5" />
+                <rect x="34" y="72" width="36" height="14" fill="#d97706" />
+                <!-- Legs -->
+                <path d="M40 86 L34 108 M64 86 L70 108" stroke="#7f1d1d" stroke-width="6" stroke-linecap="round" />
+                <!-- Extended Arm & Wavy Keris Taming Sari -->
+                <path d="M66 60 L84 54" stroke="#991b1b" stroke-width="6" stroke-linecap="round" />
+                <path d="M84 54 L92 48 L96 50 L102 44 L106 46 L114 38" stroke="#fef08a" stroke-width="3" stroke-linecap="round" />
+                <path d="M81 50 L87 58" stroke="#d97706" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <!-- Center Clash / Slash Visual FX -->
+            <div id="clashFx" class="hidden relative z-20 flex flex-col items-center justify-center pointer-events-none">
+              <svg class="w-20 h-20 text-amber-300 drop-shadow-[0_0_16px_rgba(251,191,36,0.9)]" viewBox="0 0 100 100" fill="none">
+                <path d="M15 85 L85 15 M25 15 L85 75" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+                <circle cx="50" cy="50" r="18" stroke="#fef3c7" stroke-width="2.5" stroke-dasharray="6 4" />
+              </svg>
+              <span id="clashCallout" class="font-epic text-xs font-black uppercase tracking-wider text-amber-200 bg-stone-950/90 px-2.5 py-0.5 rounded-full border border-amber-400/60">
+                Tepat!
+              </span>
+            </div>
+
+            <!-- Right Fighter: Arena Challenger -->
+            <div id="enemySprite" class="relative z-10 flex flex-col items-center">
+              <svg class="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_0_12px_rgba(239,68,68,0.45)]" viewBox="0 0 120 120" fill="none">
+                <!-- Dark Crimson Aura -->
+                <circle cx="68" cy="64" r="35" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.5" />
+                <!-- Destar / Helmet -->
+                <path d="M52 34 L68 18 L84 34 Z" fill="#450a0a" stroke="#f87171" stroke-width="1.5" />
+                <!-- Head -->
+                <circle cx="68" cy="44" r="10" fill="#fed7aa" />
+                <!-- Warrior Tunic -->
+                <path d="M52 56 L84 56 L88 86 L48 86 Z" fill="#1c1917" stroke="#ef4444" stroke-width="1.5" />
+                <rect x="50" y="72" width="36" height="14" fill="#7f1d1d" />
+                <!-- Legs -->
+                <path d="M56 86 L50 108 M80 86 L86 108" stroke="#292524" stroke-width="6" stroke-linecap="round" />
+                <!-- Spear / Tombak -->
+                <path d="M54 60 L34 52" stroke="#1c1917" stroke-width="6" stroke-linecap="round" />
+                <line x1="14" y1="42" x2="72" y2="72" stroke="#a8a29e" stroke-width="2.5" />
+                <path d="M8 39 L18 40 L15 47 Z" fill="#fca5a5" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question & Options Card -->
+        <div class="royal-panel rounded-2xl p-5 sm:p-7 space-y-5">
+          <!-- Attempt Indicator & Narration Tag -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="questionContextTag" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-stone-950/90 border border-amber-700/45 text-amber-300">
+              Cabaran Kata Hubung
+            </span>
+            <span id="attemptBadge" class="text-xs font-mono-hud font-bold px-3 py-1 rounded-full bg-stone-900 text-amber-200 border border-amber-700/50">
+              Cubaan 1 (+100 markah)
+            </span>
+          </div>
+
+          <!-- Malay Sentence Box -->
+          <div class="bg-stone-950/80 border border-amber-800/45 rounded-2xl p-5 sm:p-6">
+            <p id="sentenceDisplay" class="text-lg sm:text-xl leading-relaxed text-amber-50 font-semibold text-center"></p>
+          </div>
+
+          <!-- Stage 1 Progressive English Hint Panel (Shown on 1st Mistake) -->
+          <div id="englishHintPanel" class="hidden animate-reveal rounded-2xl bg-amber-950/45 border border-amber-400/55 p-4 sm:p-5 space-y-3">
+            <div class="flex items-center gap-2 text-xs font-epic font-bold uppercase tracking-wider text-amber-300">
+              <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              Petunjuk Pendekar (English Clue)
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-xl bg-stone-950/80 border border-amber-500/35 p-3">
+                <div class="text-[11px] uppercase tracking-wider text-amber-400 font-bold mb-1">Maksud Kata Hubung (English)</div>
+                <div id="hintEnglishConj" class="text-sm sm:text-base font-extrabold text-amber-200"></div>
+              </div>
+              <div class="rounded-xl bg-stone-950/80 border border-amber-500/35 p-3">
+                <div class="text-[11px] uppercase tracking-wider text-amber-400 font-bold mb-1">Contoh Ayat Bahasa Inggeris</div>
+                <p id="hintEnglishSentence" class="text-xs sm:text-sm text-amber-50/95 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Shuffled Answer Choices -->
+          <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+          <!-- Stage 2 / Post-Answer Tatabahasa Dewan Explanation Panel -->
+          <div id="feedbackPanel" class="hidden animate-reveal rounded-2xl p-4 sm:p-5 border space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div id="feedbackTitle" class="font-epic text-sm sm:text-base font-bold tracking-wide"></div>
+              <span id="feedbackPoints" class="text-xs font-mono-hud font-bold px-2.5 py-1 rounded-lg"></span>
+            </div>
+            <p id="feedbackExplanation" class="text-sm text-amber-50/90 leading-relaxed"></p>
+            <div class="pt-1 flex justify-end">
+              <button id="nextQuestionBtn" type="button" class="px-6 py-2.5 rounded-xl font-epic text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-amber-400 to-yellow-500 text-stone-950 hover:from-amber-300 hover:to-yellow-400 shadow-lg transition">
+                Serangan Seterusnya &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SCREEN 4: LAPORAN PERTARUNGAN & SEMAK JAWAPAN             -->
+      <!-- ========================================================= -->
+      <section id="resultScreen" class="hidden w-full animate-reveal space-y-6">
+        <div class="royal-panel rounded-2xl p-6 sm:p-8 text-center space-y-5">
+          <div id="resultOutcomeBadge" class="inline-block px-3.5 py-1 rounded-full text-xs font-epic font-bold uppercase tracking-widest bg-emerald-950/90 text-emerald-300 border border-emerald-400/40">
+            Kemenangan Gemilang!
+          </div>
+
+          <h2 id="resultTitle" class="font-epic text-2xl sm:text-3xl font-black text-amber-200">
+            Syabas, Pahlawan!
+          </h2>
+
+          <!-- Bonus Unlocked Notification Banner (if newly unlocked) -->
+          <div id="bonusUnlockedToast" class="hidden max-w-lg mx-auto rounded-xl bg-gradient-to-r from-amber-500/25 via-yellow-500/25 to-amber-500/25 border border-amber-300/70 p-3.5 text-amber-200 text-xs sm:text-sm font-bold anim-bonus-glow">
+            Meterai Diraja Terbuka! Anda kini layak mencabar <span class="underline text-yellow-300">Tahap Bonus: Ujian Keris Taming Sari</span>!
+          </div>
+
+          <!-- Star Rating -->
+          <div id="starRating" class="flex items-center justify-center gap-2 text-3xl sm:text-4xl"></div>
+
+          <!-- Primary Stats -->
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+            <div class="rounded-xl bg-stone-950/85 border border-amber-800/45 p-3">
+              <div class="text-[11px] uppercase text-amber-300/75 font-bold">Markah</div>
+              <div id="resultScore" class="font-mono-hud text-xl font-extrabold text-amber-300">0</div>
+            </div>
+            <div class="rounded-xl bg-stone-950/85 border border-amber-800/45 p-3">
+              <div class="text-[11px] uppercase text-amber-300/75 font-bold">Ketepatan</div>
+              <div id="resultAccuracy" class="font-mono-hud text-xl font-extrabold text-emerald-300">0%</div>
+            </div>
+            <div class="rounded-xl bg-stone-950/85 border border-amber-800/45 p-3">
+              <div class="text-[11px] uppercase text-amber-300/75 font-bold">Kombo Maks</div>
+              <div id="resultMaxCombo" class="font-mono-hud text-xl font-extrabold text-red-300">x0</div>
+            </div>
+          </div>
+
+          <!-- Attempt Breakdown -->
+          <div class="grid grid-cols-3 gap-2.5 max-w-lg mx-auto text-xs">
+            <div class="rounded-lg bg-emerald-950/40 border border-emerald-500/35 px-2.5 py-2">
+              <span class="block text-emerald-300/80">Cubaan Pertama</span>
+              <strong id="breakdownFirst" class="font-mono-hud text-sm text-emerald-300">0</strong>
+            </div>
+            <div class="rounded-lg bg-amber-950/40 border border-amber-500/35 px-2.5 py-2">
+              <span class="block text-amber-300/80">Dengan Petunjuk</span>
+              <strong id="breakdownHint" class="font-mono-hud text-sm text-amber-300">0</strong>
+            </div>
+            <div class="rounded-lg bg-red-950/40 border border-red-500/35 px-2.5 py-2">
+              <span class="block text-red-300/80">Perlu Latihan</span>
+              <strong id="breakdownWrong" class="font-mono-hud text-sm text-red-300">0</strong>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button id="replayLevelBtn" type="button" class="px-6 py-3 rounded-xl font-epic text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-amber-400 to-yellow-500 text-stone-950 hover:from-amber-300 hover:to-yellow-400 shadow-lg transition">
+              Bertarung Semula (Soalan Rawak)
+            </button>
+            <button id="resultArenasBtn" type="button" class="px-6 py-3 rounded-xl font-epic text-xs font-bold uppercase tracking-wider bg-stone-900 hover:bg-stone-800 text-amber-100 border border-amber-700/50 transition">
+              Kembali ke Gelanggang
+            </button>
+          </div>
+        </div>
+
+        <!-- Semak Jawapan Review List -->
+        <div class="royal-panel rounded-2xl p-5 sm:p-6 space-y-4">
+          <h3 class="font-epic text-base sm:text-lg font-bold text-amber-200 flex flex-wrap items-center gap-2">
+            <span>Semak Jawapan</span>
+            <span class="text-xs font-sans font-normal text-amber-300/75">(Rujukan Dwibahasa & Tatabahasa Dewan)</span>
+          </h3>
+          <div id="reviewList" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SCRIPT: DATA, GAME LOGIC, FIREBASE & GOOGLE SHEETS SYNC   -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. GOOGLE SHEETS TEACHER MONITOR CONFIGURATION
+    // =========================================================================
+    const GOOGLE_SHEET_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+
+    function isGoogleSheetActive() {
+      return (
+        typeof GOOGLE_SHEET_URL === 'string' &&
+        GOOGLE_SHEET_URL.startsWith('https://script.google.com/') &&
+        !GOOGLE_SHEET_URL.includes('PASTE_YOUR_WEB_APP_URL_HERE')
+      );
+    }
+
+    function updateSheetBadge() {
+      const dot = document.getElementById('sheetDot');
+      const text = document.getElementById('sheetText');
+      if (isGoogleSheetActive()) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        text.textContent = 'Rekod Guru Aktif';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-stone-400';
+        text.textContent = 'Mod Latihan';
+      }
+    }
+
+    async function syncToTeacherSheet(payload) {
+      if (!isGoogleSheetActive()) return;
+      try {
+        await fetch(GOOGLE_SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.warn('Google Sheets sync warning:', err);
+      }
+    }
+
+    // =========================================================================
+    // 2. FIREBASE FIRESTORE SETUP WITH LOCALSTORAGE FALLBACK
+    // =========================================================================
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let cloudEnabled = false;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'pendekar-kata-hubung';
+
+    async function initCloudStorage() {
+      const syncDot = document.getElementById('syncDot');
+      const syncText = document.getElementById('syncText');
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = typeof __firebase_config === 'string'
+            ? JSON.parse(__firebase_config)
+            : __firebase_config;
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+
+          if (currentUser) {
+            cloudEnabled = true;
+            syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+            syncText.textContent = 'Awan Disegerakkan';
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Cloud storage unavailable, using localStorage fallback:', err);
+      }
+      cloudEnabled = false;
+      syncDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+      syncText.textContent = 'Simpanan Tempatan';
+    }
+
+    function getLocalKey(profileId) {
+      return `pendekar_kata_hubung_${profileId}`;
+    }
+
+    async function loadProfile(profileId) {
+      if (cloudEnabled && db && currentUser) {
+        try {
+          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'pahlawan_profiles', profileId);
+          const snap = await getDoc(ref);
+          if (snap.exists()) {
+            const data = snap.data();
+            if (typeof data.activeSession === 'string') {
+              try { data.activeSession = JSON.parse(data.activeSession); } catch (_) {}
+            }
+            return data;
+          }
+        } catch (err) {
+          console.warn('Firestore read fallback:', err);
+        }
+      }
+      try {
+        const raw = localStorage.getItem(getLocalKey(profileId));
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function saveProfile(profile) {
+      try {
+        localStorage.setItem(getLocalKey(profile.profileId), JSON.stringify(profile));
+      } catch (_) {}
+
+      if (cloudEnabled && db && currentUser) {
+        try {
+          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'pahlawan_profiles', profile.profileId);
+          const payload = {
+            ...profile,
+            activeSession: profile.activeSession ? JSON.stringify(profile.activeSession) : null,
+            updatedAt: new Date().toISOString()
+          };
+          await setDoc(ref, payload, { merge: true });
+        } catch (err) {
+          console.warn('Firestore write fallback:', err);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. LEVEL METADATA & 40 TATABAHASA DEWAN QUESTIONS
+    // =========================================================================
+    const LEVEL_META = {
+      tahap1: {
+        name: 'Tahap 1: Gelanggang Pendekar Muda',
+        shortName: 'Gelanggang Pendekar Muda',
+        themeClass: 'lvl-tahap1',
+        heroLabel: 'Hang Lekir & Hang Lekiu',
+        enemyLabel: 'Pengawal Gelanggang'
+      },
+      tahap2: {
+        name: 'Tahap 2: Benteng Laksamana',
+        shortName: 'Benteng Laksamana',
+        themeClass: 'lvl-tahap2',
+        heroLabel: 'Hang Kasturi',
+        enemyLabel: 'Ketua Lanun Selat'
+      },
+      tahap3: {
+        name: 'Tahap 3: Puncak Panglima Agung',
+        shortName: 'Puncak Panglima Agung',
+        themeClass: 'lvl-tahap3',
+        heroLabel: 'Hang Tuah & Hang Jebat',
+        enemyLabel: 'Panglima Upahan'
+      },
+      bonus: {
+        name: 'Tahap Bonus: Ujian Keris Taming Sari',
+        shortName: 'Ujian Keris Taming Sari',
+        themeClass: 'lvl-bonus',
+        heroLabel: 'Lima Bersaudara Melaka',
+        enemyLabel: 'Pendekar Taming Sari'
+      }
+    };
+
+    const QUESTION_BANK = {
+      tahap1: [
+        {
+          id: 'T1_1',
+          sentence: 'Hang Lekir _____ Hang Lekiu berlatih silat di halaman balairung setiap pagi.',
+          options: ['dan', 'tetapi', 'atau', 'kerana'],
+          answer: 'dan',
+          englishConjunction: 'and',
+          englishSentence: 'Hang Lekir <strong class="text-amber-300">and</strong> Hang Lekiu practice silat in the courtyard every morning.',
+          explanation: 'Kata hubung gabungan "dan" digunakan untuk menggabungkan dua unsur atau subjek yang setara dalam satu ayat.'
+        },
+        {
+          id: 'T1_2',
+          sentence: 'Hulubalang itu bertubuh kecil _____ sangat tangkas bermain senjata.',
+          options: ['tetapi', 'lalu', 'supaya', 'apabila'],
+          answer: 'tetapi',
+          englishConjunction: 'but',
+          englishSentence: 'The warrior has a small build, <strong class="text-amber-300">but</strong> he is very agile with weapons.',
+          explanation: 'Kata hubung gabungan "tetapi" menunjukkan maksud pertentangan antara dua keadaan dalam ayat.'
+        },
+        {
+          id: 'T1_3',
+          sentence: 'Kamu hendak memilih keris berlok tujuh _____ tombak berhulu perak?',
+          options: ['atau', 'sambil', 'kerana', 'serta'],
+          answer: 'atau',
+          englishConjunction: 'or',
+          englishSentence: 'Do you want to choose the seven-waved kris <strong class="text-amber-300">or</strong> the silver-hilted spear?',
+          explanation: 'Kata hubung gabungan "atau" digunakan untuk menunjukkan pilihan antara dua perkara.'
+        },
+        {
+          id: 'T1_4',
+          sentence: 'Penduduk Melaka berasa aman _____ dikawal oleh pahlawan yang berani.',
+          options: ['kerana', 'tetapi', 'lalu', 'atau'],
+          answer: 'kerana',
+          englishConjunction: 'because',
+          englishSentence: 'The people of Melaka feel safe <strong class="text-amber-300">because</strong> they are guarded by brave warriors.',
+          explanation: 'Kata hubung pancangan keterangan "kerana" menerangkan sebab atau alasan sesuatu perkara berlaku.'
+        },
+        {
+          id: 'T1_5',
+          sentence: 'Hang Tuah menghunus kerisnya _____ melompat ke atas pentas gelanggang.',
+          options: ['lalu', 'kerana', 'supaya', 'kecuali'],
+          answer: 'lalu',
+          englishConjunction: 'and then / immediately',
+          englishSentence: 'Hang Tuah unsheathed his kris <strong class="text-amber-300">and then</strong> leaped onto the arena stage.',
+          explanation: 'Kata hubung gabungan "lalu" menunjukkan perbuatan yang berlaku secara berturutan (satu demi satu).'
+        },
+        {
+          id: 'T1_6',
+          sentence: 'Hang Kasturi tersenyum _____ memerhatikan gerak langkah lawannya.',
+          options: ['sambil', 'tetapi', 'supaya', 'atau'],
+          answer: 'sambil',
+          englishConjunction: 'while (doing two actions at once)',
+          englishSentence: 'Hang Kasturi smiled <strong class="text-amber-300">while</strong> observing his opponent’s footwork.',
+          explanation: 'Kata hubung gabungan "sambil" menunjukkan dua perbuatan yang dilakukan serentak oleh pelaku yang sama.'
+        },
+        {
+          id: 'T1_7',
+          sentence: 'Para pendekar muda berlatih bersungguh-sungguh _____ mahir mempertahankan negeri.',
+          options: ['supaya', 'tetapi', 'lalu', 'kecuali'],
+          answer: 'supaya',
+          englishConjunction: 'so that / in order to',
+          englishSentence: 'The young warriors train earnestly <strong class="text-amber-300">so that</strong> they become skilled at defending the state.',
+          explanation: 'Kata hubung pancangan keterangan "supaya" menyatakan tujuan atau harapan sesuatu perbuatan dilakukan.'
+        },
+        {
+          id: 'T1_8',
+          sentence: 'Semua pembesar istana hadir ke majlis itu _____ Datuk Bendahara yang sedang gering.',
+          options: ['kecuali', 'serta', 'lalu', 'apabila'],
+          answer: 'kecuali',
+          englishConjunction: 'except',
+          englishSentence: 'All palace dignitaries attended the ceremony <strong class="text-amber-300">except</strong> the Bendahara who was unwell.',
+          explanation: 'Kata hubung "kecuali" digunakan untuk mengecualikan seseorang atau sesuatu daripada kumpulan umum.'
+        },
+        {
+          id: 'T1_9',
+          sentence: 'Sultan Melaka _____ para pengiring baginda berangkat mencemar duli ke pelabuhan.',
+          options: ['serta', 'tetapi', 'kerana', 'supaya'],
+          answer: 'serta',
+          englishConjunction: 'along with / and',
+          englishSentence: 'The Sultan of Melaka <strong class="text-amber-300">along with</strong> his royal entourage set out to visit the port.',
+          explanation: 'Kata hubung gabungan "serta" bermaksud turut bersama-sama dan digunakan dalam laras bahasa istana atau rasmi.'
+        },
+        {
+          id: 'T1_10',
+          sentence: 'Gendang perang dipalu dengan kuat _____ angkatan musuh menghampiri pantai.',
+          options: ['apabila', 'tetapi', 'kecuali', 'atau'],
+          answer: 'apabila',
+          englishConjunction: 'when',
+          englishSentence: 'The war drums were beaten loudly <strong class="text-amber-300">when</strong> the enemy fleet approached the shore.',
+          explanation: 'Kata hubung pancangan keterangan "apabila" menerangkan waktu atau masa sesuatu peristiwa terjadi.'
+        }
+      ],
+      tahap2: [
+        {
+          id: 'T2_1',
+          sentence: 'Hang Jebat mengasah lembingnya _____ Hang Kasturi menyiapkan perisai kayu.',
+          options: ['manakala', 'sehingga', 'sekiranya', 'setelah'],
+          answer: 'manakala',
+          englishConjunction: 'while / whereas',
+          englishSentence: 'Hang Jebat sharpened his spear <strong class="text-amber-300">while</strong> Hang Kasturi prepared the wooden shield.',
+          explanation: 'Kata hubung "manakala" membandingkan dua perbuatan berbeza yang berlaku dalam masa yang sama oleh subjek berlainan.'
+        },
+        {
+          id: 'T2_2',
+          sentence: 'Rakyat jelata berlindung di dalam kota _____ menunggu ribut taufan reda.',
+          options: ['sementara', 'walaupun', 'sekiranya', 'agar'],
+          answer: 'sementara',
+          englishConjunction: 'while (waiting / in the meantime)',
+          englishSentence: 'The villagers took shelter inside the fort <strong class="text-amber-300">while</strong> waiting for the storm to subside.',
+          explanation: 'Kata hubung "sementara" menunjukkan tempoh masa berlangsungnya sesuatu keadaan sebelum keadaan lain berlaku.'
+        },
+        {
+          id: 'T2_3',
+          sentence: '_____ hujan turun dengan lebat, para pengawal tetap berkawal di pintu gerbang.',
+          options: ['Walaupun', 'Sehingga', 'Sekiranya', 'Sebelum'],
+          answer: 'Walaupun',
+          englishConjunction: 'Although / Even though',
+          englishSentence: '<strong class="text-amber-300">Although</strong> heavy rain was falling, the guards remained on duty at the gate.',
+          explanation: 'Kata hubung pancangan keterangan "Walaupun" menunjukkan pertentangan maklumat antara klausa.'
+        },
+        {
+          id: 'T2_4',
+          sentence: 'Lima bersaudara itu bertarung dengan gagah _____ pihak musuh berundur.',
+          options: ['sehingga', 'manakala', 'sekiranya', 'sebelum'],
+          answer: 'sehingga',
+          englishConjunction: 'until',
+          englishSentence: 'The five companions fought valiantly <strong class="text-amber-300">until</strong> the enemy retreated.',
+          explanation: 'Kata hubung "sehingga" menyatakan batas waktu atau akibat daripada sesuatu tindakan yang berterusan.'
+        },
+        {
+          id: 'T2_5',
+          sentence: 'Kita pasti dapat menewaskan lanun itu _____ semua pahlawan bersatu padu.',
+          options: ['sekiranya', 'walaupun', 'setelah', 'manakala'],
+          answer: 'sekiranya',
+          englishConjunction: 'if / in the event that',
+          englishSentence: 'We will surely defeat the pirates <strong class="text-amber-300">if</strong> all warriors stand united.',
+          explanation: 'Kata hubung pancangan keterangan syarat "sekiranya" menyatakan syarat bagi sesuatu perkara terlaksana.'
+        },
+        {
+          id: 'T2_6',
+          sentence: '_____ telah diberi amaran keras, penceroboh itu masih enggan menyerah diri.',
+          options: ['Sungguhpun', 'Agar', 'Setelah', 'Selagi'],
+          answer: 'Sungguhpun',
+          englishConjunction: 'Even though / Despite the fact that',
+          englishSentence: '<strong class="text-amber-300">Even though</strong> a stern warning was given, the intruder still refused to surrender.',
+          explanation: 'Kata hubung "Sungguhpun" membawa maksud pertentangan yang sama fungsi dengan "walaupun".'
+        },
+        {
+          id: 'T2_7',
+          sentence: '_____ mendapat perkenan daripada Sultan, Laksamana Hang Tuah pun belayar ke Majapahit.',
+          options: ['Setelah', 'Sekiranya', 'Manakala', 'Agar'],
+          answer: 'Setelah',
+          englishConjunction: 'After',
+          englishSentence: '<strong class="text-amber-300">After</strong> receiving consent from the Sultan, Admiral Hang Tuah set sail for Majapahit.',
+          explanation: 'Kata hubung keterangan waktu "Setelah" menandakan sesuatu peristiwa berlaku sesudah peristiwa yang pertama selesai.'
+        },
+        {
+          id: 'T2_8',
+          sentence: 'Bendahara menasihati pahlawan muda itu _____ sentiasa merendah diri dan berhemah tinggi.',
+          options: ['agar', 'walaupun', 'setelah', 'manakala'],
+          answer: 'agar',
+          englishConjunction: 'so that / in order that',
+          englishSentence: 'The Bendahara advised the young warrior <strong class="text-amber-300">so that</strong> he would always remain humble and noble.',
+          explanation: 'Kata hubung keterangan harapan "agar" digunakan untuk menyatakan tujuan atau harapan (bersinonim dengan "supaya").'
+        },
+        {
+          id: 'T2_9',
+          sentence: 'Periksa ketajaman mata keris dan ikatan sampin _____ melangkah masuk ke gelanggang.',
+          options: ['sebelum', 'walaupun', 'sehingga', 'manakala'],
+          answer: 'sebelum',
+          englishConjunction: 'before',
+          englishSentence: 'Inspect the sharpness of your kris blade and your sash <strong class="text-amber-300">before</strong> stepping into the arena.',
+          explanation: 'Kata hubung keterangan waktu "sebelum" menunjukkan tindakan yang perlu dibuat lebih awal daripada tindakan berikutnya.'
+        },
+        {
+          id: 'T2_10',
+          sentence: 'Kedaulatan Melaka tidak akan tergugat _____ Lima Bersaudara masih bernyawa.',
+          options: ['selagi', 'walaupun', 'setelah', 'agar'],
+          answer: 'selagi',
+          englishConjunction: 'as long as',
+          englishSentence: 'The sovereignty of Melaka will never be shaken <strong class="text-amber-300">as long as</strong> the Five Companions still draw breath.',
+          explanation: 'Kata hubung keterangan syarat/waktu "selagi" bermaksud sepanjang tempoh sesuatu keadaan itu wujud.'
+        }
+      ],
+      tahap3: [
+        {
+          id: 'T3_1',
+          sentence: 'Hang Tuah _____ mahir bermain keris, _____ bijak bertutur dalam pelbagai bahasa asing.',
+          options: ['bukan sahaja ... malah', 'kian ... kian', 'jangankan ... pun', 'semakin ... semakin'],
+          answer: 'bukan sahaja ... malah',
+          englishConjunction: 'not only ... but also',
+          englishSentence: 'Hang Tuah is <strong class="text-amber-300">not only</strong> skilled with the kris, <strong class="text-amber-300">but also</strong> fluent in various foreign languages.',
+          explanation: 'Kata hubung berpasangan "bukan sahaja ... malah" digunakan untuk menggabungkan dua kelebihan atau sifat yang saling melengkapi.'
+        },
+        {
+          id: 'T3_2',
+          sentence: '_____ hari _____ ramai pedagang dari serata dunia berlabuh di Pelabuhan Melaka.',
+          options: ['Kian ... kian', 'Bukan sahaja ... malah', 'Sungguhpun ... namun', 'Jangankan ... pun'],
+          answer: 'Kian ... kian',
+          englishConjunction: 'More and more / Increasingly',
+          englishSentence: 'Day by day, <strong class="text-amber-300">more and more</strong> merchants from around the world docked at the Port of Melaka.',
+          explanation: 'Kata hubung berpasangan "Kian ... kian" menunjukkan peningkatan kadar atau keadaan secara berterusan.'
+        },
+        {
+          id: 'T3_3',
+          sentence: '_____ dikepung oleh puluhan musuh, _____ semangat Hang Jebat sedikit pun tidak gentar.',
+          options: ['Sungguhpun ... namun', 'Semakin ... semakin', 'Kian ... kian', 'Bukan sahaja ... malah'],
+          answer: 'Sungguhpun ... namun',
+          englishConjunction: 'Although ... yet / Nevertheless',
+          englishSentence: '<strong class="text-amber-300">Although</strong> surrounded by dozens of enemies, <strong class="text-amber-300">yet</strong> Hang Jebat’s spirit did not waver in the slightest.',
+          explanation: 'Pasangan kata hubung "Sungguhpun ... namun" menegaskan pertentangan yang kuat antara cabaran dengan ketabahan subjek.'
+        },
+        {
+          id: 'T3_4',
+          sentence: '_____ tinggi ilmu persilatan seseorang pendekar, _____ tunduk sikapnya seperti resmi padi.',
+          options: ['Semakin ... semakin', 'Jangankan ... pun', 'Bukan sahaja ... malah', 'Sungguhpun ... namun'],
+          answer: 'Semakin ... semakin',
+          englishConjunction: 'The more ... the more',
+          englishSentence: '<strong class="text-amber-300">The more</strong> advanced a warrior’s martial knowledge becomes, <strong class="text-amber-300">the more</strong> humble his demeanor is.',
+          explanation: 'Kata hubung berpasangan "Semakin ... semakin" menunjukkan hubungan perubahan yang selari antara dua klausa.'
+        },
+        {
+          id: 'T3_5',
+          sentence: '_____ berundur setapak, berpaling tadah daripada raja _____ tidak pernah terlintas di hati Tuah.',
+          options: ['Jangankan ... pun', 'Kian ... kian', 'Semakin ... semakin', 'Bukan sahaja ... malah'],
+          answer: 'Jangankan ... pun',
+          englishConjunction: 'Let alone ... even',
+          englishSentence: '<strong class="text-amber-300">Let alone</strong> retreating a single step, <strong class="text-amber-300">even</strong> betraying the king never crossed Tuah’s mind.',
+          explanation: 'Kata hubung berpasangan "Jangankan ... pun" menegaskan bahawa perkara yang lebih ringan pun tidak dilakukan, apatah lagi perkara yang berat.'
+        },
+        {
+          id: 'T3_6',
+          sentence: 'Dia mendakwa dirinya juara persilatan, _____ langkah sumbangnya mudah dibaca oleh Hang Lekir.',
+          options: ['walhal', 'lantaran', 'tatkala', 'kendatipun'],
+          answer: 'walhal',
+          englishConjunction: 'whereas / when in fact',
+          englishSentence: 'He claimed to be a silat champion, <strong class="text-amber-300">when in fact</strong> his clumsy footwork was easily read by Hang Lekir.',
+          explanation: 'Kata hubung "walhal" (bersinonim dengan "padahal") menyatakan hakikat sebenar yang bertentangan dengan dakwaan awal.'
+        },
+        {
+          id: 'T3_7',
+          sentence: '_____ usia Datuk Bendahara sudah lanjut, fikiran beliau tetap tajam mengatur strategi.',
+          options: ['Kendatipun', 'Lantaran', 'Walhal', 'Tatkala'],
+          answer: 'Kendatipun',
+          englishConjunction: 'Even though / Notwithstanding',
+          englishSentence: '<strong class="text-amber-300">Even though</strong> Datuk Bendahara was advanced in age, his mind remained sharp in devising strategy.',
+          explanation: 'Kata hubung bahasa baku tinggi "Kendatipun" membawa maksud walaupun atau meskipun.'
+        },
+        {
+          id: 'T3_8',
+          sentence: 'Langit mendung bertukar cerah _____ laksamana melangkah masuk ke balairung seri.',
+          options: ['tatkala', 'walhal', 'lantaran', 'kendatipun'],
+          answer: 'tatkala',
+          englishConjunction: 'at the exact moment when / as',
+          englishSentence: 'The overcast sky turned bright <strong class="text-amber-300">at the exact moment when</strong> the admiral stepped into the royal audience hall.',
+          explanation: 'Kata hubung sastera/baku "tatkala" merujuk kepada detik atau masa tertentu berlakunya sesuatu peristiwa.'
+        },
+        {
+          id: 'T3_9',
+          sentence: 'Angkatan musuh terpaksa membatalkan serangan _____ bekalan makanan mereka terputus di tengah laut.',
+          options: ['lantaran', 'walhal', 'kendatipun', 'tatkala'],
+          answer: 'lantaran',
+          englishConjunction: 'because / due to the fact that',
+          englishSentence: 'The enemy fleet was forced to abort the attack <strong class="text-amber-300">because</strong> their food supplies were cut off at sea.',
+          explanation: 'Kata hubung "lantaran" membawa maksud sebab atau punca sesuatu kejadian berlaku (bersinonim dengan "kerana").'
+        },
+        {
+          id: 'T3_10',
+          sentence: '_____ berdepan dengan rintangan yang getir, misi diplomatik ke benua asing itu tetap diteruskan.',
+          options: ['Meskipun', 'Lantaran', 'Walhal', 'Tatkala'],
+          answer: 'Meskipun',
+          englishConjunction: 'Although / Despite',
+          englishSentence: '<strong class="text-amber-300">Although</strong> facing formidable obstacles, the diplomatic mission to the foreign land was still carried out.',
+          explanation: 'Kata hubung pancangan keterangan "Meskipun" digunakan untuk menyatakan pertentangan keadaan secara formal.'
+        }
+      ],
+      bonus: [
+        {
+          id: 'BN_1',
+          sentence: 'Musuh mula menyusup masuk ke perairan Melaka; _____, Hang Tuah segera mengarahkan armada bersiap sedia.',
+          options: ['justeru', 'padahal', 'sedangkan', 'biarpun'],
+          answer: 'justeru',
+          englishConjunction: 'therefore / consequently',
+          englishSentence: 'The enemy began infiltrating Melaka’s waters; <strong class="text-amber-300">therefore</strong>, Hang Tuah immediately ordered the fleet to prepare.',
+          explanation: 'Kata hubung "justeru" menyatakan kesan atau tindakan susulan yang wajar diambil akibat pernyataan sebelumnya.'
+        },
+        {
+          id: 'BN_2',
+          sentence: 'Si Kitol menabur fitnah kononnya Tuah menderhaka, _____ Hang Tuah sentiasa taat setia kepada Sultan.',
+          options: ['padahal', 'justeru', 'demi', 'malahan'],
+          answer: 'padahal',
+          englishConjunction: 'whereas / when in reality',
+          englishSentence: 'Si Kitol spread slander claiming Tuah committed treason, <strong class="text-amber-300">when in reality</strong> Hang Tuah was always loyal to the Sultan.',
+          explanation: 'Kata hubung "padahal" mendedahkan kebenaran yang berlawanan sama sekali dengan tuduhan yang dibuat.'
+        },
+        {
+          id: 'BN_3',
+          sentence: '_____ keris Taming Sari berpindah tangan, kekuatan Hang Tuah pun pulih seperti sedia kala.',
+          options: ['Sebaik-baik sahaja', 'Andai kata', 'Sedangkan', 'Sementelahan'],
+          answer: 'Sebaik-baik sahaja',
+          englishConjunction: 'As soon as',
+          englishSentence: '<strong class="text-amber-300">As soon as</strong> the Keris Taming Sari changed hands, Hang Tuah’s strength was restored as before.',
+          explanation: 'Kata hubung keterangan waktu "Sebaik-baik sahaja" menunjukkan peristiwa yang berlaku serta-merta selepas peristiwa pertama.'
+        },
+        {
+          id: 'BN_4',
+          sentence: '_____ berlaku serangan mengejut pada waktu malam, isyarat api di puncak bukit akan dinyalakan.',
+          options: ['Andai kata', 'Padahal', 'Sementelahan', 'Malahan'],
+          answer: 'Andai kata',
+          englishConjunction: 'Supposing / In the event that',
+          englishSentence: '<strong class="text-amber-300">In the event that</strong> a surprise attack occurs at night, the fire beacon on the hilltop will be lit.',
+          explanation: 'Kata hubung keterangan syarat "Andai kata" digunakan untuk mengandaikan sesuatu kemungkinan yang bakal berlaku.'
+        },
+        {
+          id: 'BN_5',
+          sentence: '_____ rakyat jelata _____ pembesar istana menyanjung tinggi kebijaksanaan Lima Bersaudara.',
+          options: ['Baik ... mahupun', 'Bukan sahaja ... malah', 'Jangankan ... pun', 'Kian ... kian'],
+          answer: 'Baik ... mahupun',
+          englishConjunction: 'Both ... and / Whether ... or',
+          englishSentence: '<strong class="text-amber-300">Both</strong> the commoners <strong class="text-amber-300">and</strong> the palace dignitaries highly admired the wisdom of the Five Companions.',
+          explanation: 'Kata hubung berpasangan "Baik ... mahupun" merangkumkan kedua-dua golongan yang disebut sebagai terlibat sama.'
+        },
+        {
+          id: 'BN_6',
+          sentence: '_____ nyawa menjadi taruhan, kelima-lima sahabat itu berikrar mempertahankan maruah tanah air.',
+          options: ['Biarpun', 'Padahal', 'Justeru', 'Sementelahan'],
+          answer: 'Biarpun',
+          englishConjunction: 'Even if / Even though',
+          englishSentence: '<strong class="text-amber-300">Even if</strong> their lives were at stake, the five companions vowed to defend the honor of their homeland.',
+          explanation: 'Kata hubung "Biarpun" menyatakan kesanggupan menghadapi risiko yang tinggi tanpa berganjak daripada pendirian.'
+        },
+        {
+          id: 'BN_7',
+          sentence: 'Laksamana Hang Tuah tidak gentar berdepan dengan hulubalang Majapahit, _____ beliau tenang membaca gerak lawan.',
+          options: ['malahan', 'padahal', 'sedangkan', 'biarpun'],
+          answer: 'malahan',
+          englishConjunction: 'in fact / on the contrary',
+          englishSentence: 'Admiral Hang Tuah did not fear facing the Majapahit warrior; <strong class="text-amber-300">on the contrary</strong>, he calmly read his opponent’s moves.',
+          explanation: 'Kata hubung "malahan" menguatkan lagi pernyataan sebelumnya dengan menunjukkan sikap yang lebih positif.'
+        },
+        {
+          id: 'BN_8',
+          sentence: 'Mengapakah kamu berdiam diri sahaja, _____ rakan-rakan seperjuangan sedang bertungkus-lumus di medan?',
+          options: ['sedangkan', 'justeru', 'demi', 'malahan'],
+          answer: 'sedangkan',
+          englishConjunction: 'while / whereas (contrast)',
+          englishSentence: 'Why are you standing idle, <strong class="text-amber-300">whereas</strong> your fellow comrades are working tirelessly on the field?',
+          explanation: 'Kata hubung "sedangkan" mempertentangkan dua kelakuan yang sangat berbeza pada waktu yang sama.'
+        },
+        {
+          id: 'BN_9',
+          sentence: 'Hang Lekir dipilih mengetuai pasukan peninjau _____ beliau amat arif tentang selok-belok hutan belantara.',
+          options: ['sementelahan', 'padahal', 'biarpun', 'sedangkan'],
+          answer: 'sementelahan',
+          englishConjunction: 'moreover / especially since',
+          englishSentence: 'Hang Lekir was chosen to lead the scout team, <strong class="text-amber-300">especially since</strong> he was deeply familiar with the intricacies of the jungle.',
+          explanation: 'Kata hubung "sementelahan" bermaksud tambahan pula atau lebih-lebih lagi, iaitu mengukuhkan alasan yang diberikan.'
+        },
+        {
+          id: 'BN_10',
+          sentence: 'Lima bersaudara sanggup berkorban jiwa dan raga _____ menjamin keamanan Kesultanan Melayu Melaka.',
+          options: ['demi', 'padahal', 'sedangkan', 'walhal'],
+          answer: 'demi',
+          englishConjunction: 'for the sake of',
+          englishSentence: 'The five companions were willing to sacrifice body and soul <strong class="text-amber-300">for the sake of</strong> ensuring the peace of the Melaka Sultanate.',
+          explanation: 'Kata hubung/sendi "demi" menyatakan tujuan murni atau pengorbanan untuk sesuatu matlamat yang besar.'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 4. FISHER-YATES SHUFFLE UTILITY
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // =========================================================================
+    // 5. TRADITIONAL GAMELAN & SWORD CLASH AUDIO SYNTHESIZER
+    // =========================================================================
+    let soundMuted = false;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playNote(freq, duration, type = 'sine', vol = 0.14, delay = 0) {
+      if (soundMuted) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + duration);
+    }
+
+    // Slendro/Pelog Gamelan Chime + Metallic Keris Ring
+    function sfxCorrect(combo) {
+      const pentatonic = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+      const baseNote = pentatonic[combo % pentatonic.length];
+      playNote(baseNote, 0.35, 'triangle', 0.15, 0);
+      playNote(baseNote * 1.5, 0.28, 'sine', 0.1, 0.06);
+      playNote(1760, 0.12, 'sine', 0.05, 0.02); // subtle metallic keris shimmer
+    }
+
+    // Shield Parry / Low Gong Thud
+    function sfxWrong() {
+      playNote(196.0, 0.25, 'sawtooth', 0.1, 0);
+      playNote(146.83, 0.35, 'triangle', 0.14, 0.08);
+    }
+
+    // Royal Gamelan Victory Fanfare
+    function sfxVictory() {
+      [523.25, 659.25, 783.99, 880.0, 1046.5].forEach((freq, idx) => {
+        playNote(freq, 0.38, 'triangle', 0.15, idx * 0.11);
+      });
+    }
+
+    // =========================================================================
+    // 6. APPLICATION STATE & PROFILE MANAGEMENT
+    // =========================================================================
+    const MASTERY_THRESHOLD = 700;
+    let currentProfile = null;
+    let activeSession = null;
+    let currentQuestionObj = null;
+    let mistakeCount = 0;
+    let questionLocked = false;
+    let bonusTapCount = 0;
+
+    function normalizeKey(str) {
+      return str.trim().toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+    }
+
+    function createEmptyProfile(name, className) {
+      const cleanName = name.trim().replace(/\s+/g, ' ');
+      const cleanClass = className.trim().replace(/\s+/g, ' ').toUpperCase();
+      return {
+        profileId: `${normalizeKey(cleanName)}__${normalizeKey(cleanClass)}`,
+        name: cleanName,
+        className: cleanClass,
+        bestScores: { tahap1: 0, tahap2: 0, tahap3: 0, bonus: 0 },
+        stats: { firstTry: 0, withHint: 0, wrong: 0 },
+        bonusForceUnlocked: false,
+        activeSession: null
+      };
+    }
+
+    function getMasteredCount(profile) {
+      if (!profile || !profile.bestScores) return 0;
+      let count = 0;
+      if ((profile.bestScores.tahap1 || 0) >= MASTERY_THRESHOLD) count++;
+      if ((profile.bestScores.tahap2 || 0) >= MASTERY_THRESHOLD) count++;
+      if ((profile.bestScores.tahap3 || 0) >= MASTERY_THRESHOLD) count++;
+      return count;
+    }
+
+    function isBonusUnlocked(profile) {
+      if (!profile) return false;
+      return Boolean(profile.bonusForceUnlocked) || getMasteredCount(profile) >= 3;
+    }
+
+    // =========================================================================
+    // 7. SCREEN NAVIGATION & HUD UPDATES
+    // =========================================================================
+    const screens = {
+      login: document.getElementById('loginScreen'),
+      arena: document.getElementById('arenaSelectScreen'),
+      game: document.getElementById('gameScreen'),
+      result: document.getElementById('resultScreen')
+    };
+
+    function showScreen(screenName) {
+      Object.entries(screens).forEach(([key, el]) => {
+        el.classList.toggle('hidden', key !== screenName);
+      });
+      if (screenName !== 'result') stopCelebration();
+    }
+
+    function applyLevelTheme(levelKey) {
+      document.body.classList.remove('lvl-tahap1', 'lvl-tahap2', 'lvl-tahap3', 'lvl-bonus');
+      const meta = LEVEL_META[levelKey] || LEVEL_META.tahap1;
+      document.body.classList.add(meta.themeClass);
+    }
+
+    function updateWarriorHud() {
+      const hud = document.getElementById('warriorHud');
+      if (currentProfile) {
+        hud.classList.remove('hidden');
+        hud.classList.add('flex');
+        document.getElementById('hudName').textContent = currentProfile.name;
+        document.getElementById('hudClass').textContent = currentProfile.className;
+      } else {
+        hud.classList.add('hidden');
+        hud.classList.remove('flex');
+      }
+    }
+
+    function renderArenaSelectScreen() {
+      if (!currentProfile) return;
+
+      // Update 3 main level cards
+      ['tahap1', 'tahap2', 'tahap3'].forEach((lvl) => {
+        const best = currentProfile.bestScores?.[lvl] || 0;
+        document.getElementById(`best_${lvl}`).textContent = `${best} / 1000`;
+
+        const statusEl = document.getElementById(`status_${lvl}`);
+        if (currentProfile.activeSession && currentProfile.activeSession.level === lvl) {
+          const qNum = currentProfile.activeSession.currentIndex + 1;
+          statusEl.textContent = `Bertarung (${qNum}/10)`;
+          statusEl.className = 'text-xs font-bold text-amber-300';
+        } else if (best >= MASTERY_THRESHOLD) {
+          statusEl.textContent = 'Dikuasai ★';
+          statusEl.className = 'text-xs font-bold text-emerald-400';
+        } else if (best > 0) {
+          statusEl.textContent = 'Dalam Latihan';
+          statusEl.className = 'text-xs font-semibold text-amber-200';
+        } else {
+          statusEl.textContent = 'Belum Mula';
+          statusEl.className = 'text-xs font-semibold text-stone-400';
+        }
+      });
+
+      // Mastery Progress Bar
+      const mastered = getMasteredCount(currentProfile);
+      document.getElementById('masteryLabel').textContent = `Penguasaan Pahlawan: ${mastered}/3 Tahap Dikuasai`;
+      document.getElementById('masteryBarFill').style.width = `${(mastered / 3) * 100}%`;
+
+      // Bonus Level State
+      const unlocked = isBonusUnlocked(currentProfile);
+      const bonusBest = currentProfile.bestScores?.bonus || 0;
+      document.getElementById('best_bonus').textContent = `Skor Terbaik: ${bonusBest} / 1000`;
+
+      const bonusBtn = document.getElementById('startBonusBtn');
+      const bonusBadgeText = document.getElementById('bonusBadgeText');
+      const bonusLockIcon = document.getElementById('bonusLockIcon');
+      const bonusCard = document.getElementById('bonusCard');
+
+      if (unlocked) {
+        bonusBtn.disabled = false;
+        bonusBtn.textContent = 'Cabaran Keris Taming Sari';
+        bonusBadgeText.textContent = 'Tahap Bonus • Terbuka';
+        bonusLockIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />`;
+        bonusCard.classList.add('anim-bonus-glow');
+      } else {
+        bonusBtn.disabled = true;
+        bonusBtn.textContent = `Meterai Terkunci (${mastered}/3)`;
+        bonusBadgeText.textContent = 'Tahap Bonus • Terkunci';
+        bonusLockIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />`;
+        bonusCard.classList.remove('anim-bonus-glow');
+      }
+
+      // Resume Banner
+      const resumeBanner = document.getElementById('resumeBanner');
+      if (currentProfile.activeSession) {
+        const s = currentProfile.activeSession;
+        const meta = LEVEL_META[s.level];
+        document.getElementById('resumeTitle').textContent = `Selamat Kembali, Pahlawan ${currentProfile.name}!`;
+        document.getElementById('resumeDesc').textContent =
+          `Pertarungan di ${meta.shortName} terhenti pada Soalan ${s.currentIndex + 1} / ${s.questionOrder.length} (Markah semasa: ${s.score}).`;
+        resumeBanner.classList.remove('hidden');
+      } else {
+        resumeBanner.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 8. GAMEPLAY ENGINE & SVG DUEL ANIMATIONS
+    // =========================================================================
+    window.startNewLevel = async function (levelKey) {
+      if (levelKey === 'bonus' && !isBonusUnlocked(currentProfile)) return;
+
+      const bank = QUESTION_BANK[levelKey];
+      const shuffledIds = shuffleArray(bank.map((q) => q.id));
+
+      activeSession = {
+        level: levelKey,
+        questionOrder: shuffledIds,
+        currentIndex: 0,
+        score: 0,
+        combo: 0,
+        maxCombo: 0,
+        heroHp: 100,
+        enemyHp: 100,
+        answers: []
+      };
+
+      currentProfile.activeSession = activeSession;
+      await saveProfile(currentProfile);
+
+      applyLevelTheme(levelKey);
+      showScreen('game');
+      renderCurrentQuestion();
+    };
+
+    function resumeActiveBattle() {
+      if (!currentProfile || !currentProfile.activeSession) return;
+      activeSession = currentProfile.activeSession;
+      applyLevelTheme(activeSession.level);
+      showScreen('game');
+      renderCurrentQuestion();
+    }
+
+    function getQuestionById(levelKey, qId) {
+      return QUESTION_BANK[levelKey].find((q) => q.id === qId);
+    }
+
+    function formatSentenceWithBlanks(sentenceTemplate, filledAnswer = null, fillClass = '') {
+      const parts = sentenceTemplate.split('_____');
+      if (parts.length === 1) return sentenceTemplate;
+
+      if (!filledAnswer) {
+        return parts.join('<span class="blank-slot">________</span>');
+      }
+
+      // Handle paired conjunctions (e.g., "bukan sahaja ... malah")
+      if (parts.length === 3 && filledAnswer.includes('...')) {
+        const pair = filledAnswer.split('...').map((s) => s.trim());
+        return `${parts[0]}<span class="blank-slot ${fillClass}">${pair[0]}</span>${parts[1]}<span class="blank-slot ${fillClass}">${pair[1]}</span>${parts[2]}`;
+      }
+
+      return parts.join(`<span class="blank-slot ${fillClass}">${filledAnswer}</span>`);
+    }
+
+    function updateDuelBars() {
+      const heroHp = Math.max(10, activeSession.heroHp ?? 100);
+      const enemyHp = Math.max(0, activeSession.enemyHp ?? 100);
+      document.getElementById('heroHpBar').style.width = `${heroHp}%`;
+      document.getElementById('heroHpText').textContent = `${heroHp}%`;
+      document.getElementById('enemyHpBar').style.width = `${enemyHp}%`;
+      document.getElementById('enemyHpText').textContent = `${enemyHp}%`;
+    }
+
+    function triggerBattleAnimation(isHeroAttack) {
+      const heroEl = document.getElementById('heroSprite');
+      const enemyEl = document.getElementById('enemySprite');
+      const clashEl = document.getElementById('clashFx');
+      const calloutEl = document.getElementById('clashCallout');
+
+      heroEl.classList.remove('anim-hero-strike', 'anim-hero-parry');
+      enemyEl.classList.remove('anim-enemy-hit', 'anim-enemy-lunge');
+      clashEl.classList.remove('hidden', 'anim-slash');
+
+      void heroEl.offsetWidth; // Force reflow
+
+      if (isHeroAttack) {
+        heroEl.classList.add('anim-hero-strike');
+        enemyEl.classList.add('anim-enemy-hit');
+        calloutEl.textContent = 'Serangan Tepat!';
+        calloutEl.className = 'font-epic text-xs font-black uppercase tracking-wider text-emerald-200 bg-emerald-950/95 px-2.5 py-0.5 rounded-full border border-emerald-400/70';
+      } else {
+        heroEl.classList.add('anim-hero-parry');
+        enemyEl.classList.add('anim-enemy-lunge');
+        calloutEl.textContent = 'Tangkis!';
+        calloutEl.className = 'font-epic text-xs font-black uppercase tracking-wider text-red-200 bg-red-950/95 px-2.5 py-0.5 rounded-full border border-red-400/70';
+      }
+
+      clashEl.classList.add('anim-slash');
+      setTimeout(() => clashEl.classList.add('hidden'), 600);
+    }
+
+    function renderCurrentQuestion() {
+      const meta = LEVEL_META[activeSession.level];
+      const total = activeSession.questionOrder.length;
+      const qId = activeSession.questionOrder[activeSession.currentIndex];
+      currentQuestionObj = getQuestionById(activeSession.level, qId);
+      mistakeCount = 0;
+      questionLocked = false;
+
+      document.getElementById('gameLevelTitle').textContent = meta.name;
+      document.getElementById('gameProgressText').textContent = `Soalan ${activeSession.currentIndex + 1} / ${total}`;
+      document.getElementById('gameScore').textContent = activeSession.score;
+      document.getElementById('gameCombo').textContent = `x${activeSession.combo}`;
+      document.getElementById('heroStageName').textContent = meta.heroLabel;
+      document.getElementById('enemyStageName').textContent = meta.enemyLabel;
+      updateDuelBars();
+
+      const attemptBadge = document.getElementById('attemptBadge');
+      attemptBadge.textContent = 'Cubaan 1 (+100 markah)';
+      attemptBadge.className = 'text-xs font-mono-hud font-bold px-3 py-1 rounded-full bg-stone-900 text-amber-200 border border-amber-700/50';
+
+      document.getElementById('sentenceDisplay').innerHTML = formatSentenceWithBlanks(currentQuestionObj.sentence);
+
+      // Hide hints & feedback panels initially
+      document.getElementById('englishHintPanel').classList.add('hidden');
+      document.getElementById('feedbackPanel').classList.add('hidden');
+
+      // Pre-populate English Hint fields
+      document.getElementById('hintEnglishConj').textContent = currentQuestionObj.englishConjunction;
+      document.getElementById('hintEnglishSentence').innerHTML = currentQuestionObj.englishSentence;
+
+      // Shuffle 4 options
+      const shuffledOptions = shuffleArray(currentQuestionObj.options);
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+
+      shuffledOptions.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.option = optText;
+        btn.className = 'weapon-btn w-full text-left px-4 py-3.5 rounded-xl flex items-center gap-3 text-sm sm:text-base font-bold text-amber-50';
+        const letter = String.fromCharCode(65 + idx);
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg bg-stone-950 border border-amber-600/50 flex items-center justify-center font-mono-hud text-xs font-bold text-amber-300 shrink-0">${letter}</span>
+          <span>${optText}</span>
+        `;
+        btn.addEventListener('click', () => handleOptionSelect(optText, btn));
+        grid.appendChild(btn);
+      });
+    }
+
+    async function handleOptionSelect(selectedOption, clickedBtn) {
+      if (questionLocked) return;
+
+      const isCorrect = selectedOption === currentQuestionObj.answer;
+
+      if (isCorrect) {
+        questionLocked = true;
+        clickedBtn.classList.add('state-correct');
+        disableAllOptions(false);
+
+        const points = mistakeCount === 0 ? 100 : 50;
+        const attemptType = mistakeCount === 0 ? 'firstTry' : 'withHint';
+
+        activeSession.score += points;
+        activeSession.combo = mistakeCount === 0 ? activeSession.combo + 1 : 0;
+        if (activeSession.combo > activeSession.maxCombo) {
+          activeSession.maxCombo = activeSession.combo;
+        }
+        activeSession.enemyHp = Math.max(0, (activeSession.enemyHp ?? 100) - 10);
+
+        sfxCorrect(activeSession.combo);
+        triggerBattleAnimation(true);
+        updateDuelBars();
+
+        document.getElementById('gameScore').textContent = activeSession.score;
+        document.getElementById('gameCombo').textContent = `x${activeSession.combo}`;
+        document.getElementById('sentenceDisplay').innerHTML =
+          formatSentenceWithBlanks(currentQuestionObj.sentence, currentQuestionObj.answer, 'filled-correct');
+
+        showFeedback(
+          true,
+          mistakeCount === 0 ? 'Serangan Tepat!' : 'Tepat pada Cubaan Kedua!',
+          `+${points} markah`,
+          currentQuestionObj.explanation
+        );
+
+        await recordProgressAndSync(selectedOption, attemptType, points);
+      } else {
+        // Mistake
+        sfxWrong();
+        mistakeCount += 1;
+        clickedBtn.classList.add('state-wrong');
+        clickedBtn.disabled = true;
+
+        activeSession.heroHp = Math.max(15, (activeSession.heroHp ?? 100) - 8);
+        triggerBattleAnimation(false);
+        updateDuelBars();
+
+        if (mistakeCount === 1) {
+          // STAGE 1 MISTAKE: Show English conjunction & English sentence hint
+          document.getElementById('englishHintPanel').classList.remove('hidden');
+
+          const attemptBadge = document.getElementById('attemptBadge');
+          attemptBadge.textContent = 'Cubaan 2 (+50 markah)';
+          attemptBadge.className = 'text-xs font-mono-hud font-bold px-3 py-1 rounded-full bg-amber-950 text-amber-300 border border-amber-400/60';
+        } else {
+          // STAGE 2 MISTAKE: Highlight correct Malay answer, fill sentence, show Malay Tatabahasa explanation
+          questionLocked = true;
+          activeSession.combo = 0;
+          document.getElementById('gameCombo').textContent = 'x0';
+
+          disableAllOptions(true);
+          document.getElementById('englishHintPanel').classList.remove('hidden');
+          document.getElementById('sentenceDisplay').innerHTML =
+            formatSentenceWithBlanks(currentQuestionObj.sentence, currentQuestionObj.answer, 'filled-reveal');
+
+          showFeedback(
+            false,
+            `Jawapan Tepat: ${currentQuestionObj.answer}`,
+            '+0 markah',
+            currentQuestionObj.explanation
+          );
+
+          await recordProgressAndSync(selectedOption, 'wrong', 0);
+        }
+      }
+    }
+
+    function disableAllOptions(highlightCorrect) {
+      document.querySelectorAll('#optionsGrid button').forEach((btn) => {
+        btn.disabled = true;
+        if (highlightCorrect && btn.dataset.option === currentQuestionObj.answer) {
+          btn.classList.add('state-correct');
+        }
+      });
+    }
+
+    function showFeedback(isSuccess, title, pointsText, explanation) {
+      const panel = document.getElementById('feedbackPanel');
+      const titleEl = document.getElementById('feedbackTitle');
+      const ptsEl = document.getElementById('feedbackPoints');
+      const expEl = document.getElementById('feedbackExplanation');
+
+      panel.classList.remove('hidden');
+      if (isSuccess) {
+        panel.className = 'animate-reveal rounded-2xl p-4 sm:p-5 border bg-emerald-950/55 border-emerald-500/50 space-y-3';
+        titleEl.className = 'font-epic text-sm sm:text-base font-bold tracking-wide text-emerald-300';
+        ptsEl.className = 'text-xs font-mono-hud font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-200 border border-emerald-400/40';
+      } else {
+        panel.className = 'animate-reveal rounded-2xl p-4 sm:p-5 border bg-red-950/55 border-red-500/50 space-y-3';
+        titleEl.className = 'font-epic text-sm sm:text-base font-bold tracking-wide text-red-300';
+        ptsEl.className = 'text-xs font-mono-hud font-bold px-2.5 py-1 rounded-lg bg-red-500/20 text-red-200 border border-red-400/40';
+      }
+
+      titleEl.textContent = title;
+      ptsEl.textContent = pointsText;
+      expEl.textContent = explanation;
+
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      const isLast = activeSession.currentIndex >= activeSession.questionOrder.length - 1;
+      nextBtn.textContent = isLast ? 'Tamatkan Pertarungan →' : 'Serangan Seterusnya →';
+    }
+
+    async function recordProgressAndSync(selectedOption, attemptType, pointsEarned) {
+      const filledSentence = currentQuestionObj.sentence.includes('_____')
+        ? formatPlainFilledSentence(currentQuestionObj.sentence, currentQuestionObj.answer)
+        : currentQuestionObj.sentence;
+
+      activeSession.answers.push({
+        id: currentQuestionObj.id,
+        filledSentence,
+        selected: selectedOption,
+        correct: currentQuestionObj.answer,
+        attemptType, // 'firstTry' | 'withHint' | 'wrong'
+        englishConjunction: currentQuestionObj.englishConjunction,
+        englishSentence: currentQuestionObj.englishSentence,
+        explanation: currentQuestionObj.explanation
+      });
+
+      if (!currentProfile.stats) currentProfile.stats = { firstTry: 0, withHint: 0, wrong: 0 };
+      currentProfile.stats[attemptType] = (currentProfile.stats[attemptType] || 0) + 1;
+
+      currentProfile.activeSession = activeSession;
+      await saveProfile(currentProfile);
+
+      const meta = LEVEL_META[activeSession.level];
+      const outcomeLabel =
+        attemptType === 'firstTry' ? 'Cubaan Pertama' :
+        attemptType === 'withHint' ? 'Dengan Petunjuk' : 'Salah';
+
+      await syncToTeacherSheet({
+        profileId: currentProfile.profileId,
+        name: currentProfile.name,
+        className: currentProfile.className,
+        currentSector: meta.shortName,
+        progressText: `Soalan ${activeSession.currentIndex + 1}/${activeSession.questionOrder.length}`,
+        bestScores: currentProfile.bestScores,
+        stats: currentProfile.stats,
+        lastQuestion: {
+          number: `${activeSession.currentIndex + 1}/${activeSession.questionOrder.length}`,
+          id: currentQuestionObj.id,
+          outcome: outcomeLabel,
+          selected: selectedOption,
+          correct: currentQuestionObj.answer,
+          pointsEarned
+        },
+        currentScore: activeSession.score
+      });
+    }
+
+    function formatPlainFilledSentence(template, answer) {
+      const parts = template.split('_____');
+      if (parts.length === 3 && answer.includes('...')) {
+        const pair = answer.split('...').map((s) => s.trim());
+        return `${parts[0]}${pair[0]}${parts[1]}${pair[1]}${parts[2]}`;
+      }
+      return parts.join(answer);
+    }
+
+    async function advanceQuestion() {
+      if (activeSession.currentIndex < activeSession.questionOrder.length - 1) {
+        activeSession.currentIndex += 1;
+        currentProfile.activeSession = activeSession;
+        await saveProfile(currentProfile);
+        renderCurrentQuestion();
+      } else {
+        await finishLevel();
+      }
+    }
+
+    async function finishLevel() {
+      const lvl = activeSession.level;
+      const wasBonusUnlockedBefore = isBonusUnlocked(currentProfile);
+
+      if (!currentProfile.bestScores) {
+        currentProfile.bestScores = { tahap1: 0, tahap2: 0, tahap3: 0, bonus: 0 };
+      }
+      if (activeSession.score > (currentProfile.bestScores[lvl] || 0)) {
+        currentProfile.bestScores[lvl] = activeSession.score;
+      }
+
+      const isBonusUnlockedNow = isBonusUnlocked(currentProfile);
+      const newlyUnlockedBonus = !wasBonusUnlockedBefore && isBonusUnlockedNow;
+
+      const completedSession = { ...activeSession };
+      currentProfile.activeSession = null;
+      await saveProfile(currentProfile);
+
+      // Final completion sync to Google Sheets
+      const meta = LEVEL_META[lvl];
+      await syncToTeacherSheet({
+        profileId: currentProfile.profileId,
+        name: currentProfile.name,
+        className: currentProfile.className,
+        currentSector: meta.shortName,
+        progressText: 'Selesai',
+        bestScores: currentProfile.bestScores,
+        stats: currentProfile.stats,
+        currentScore: completedSession.score
+      });
+
+      renderResultsScreen(completedSession, newlyUnlockedBonus);
+      showScreen('result');
+      sfxVictory();
+      if (completedSession.score >= 500 || newlyUnlockedBonus) {
+        launchCelebration();
+      }
+    }
+
+    function renderResultsScreen(session, newlyUnlockedBonus) {
+      const total = session.answers.length;
+      const firstCount = session.answers.filter((a) => a.attemptType === 'firstTry').length;
+      const hintCount = session.answers.filter((a) => a.attemptType === 'withHint').length;
+      const wrongCount = session.answers.filter((a) => a.attemptType === 'wrong').length;
+      const accuracy = total > 0 ? Math.round(((firstCount + hintCount) / total) * 100) : 0;
+
+      const outcomeBadge = document.getElementById('resultOutcomeBadge');
+      if (session.score >= MASTERY_THRESHOLD) {
+        outcomeBadge.textContent = 'Tahap Dikuasai • Kemenangan Gemilang!';
+        outcomeBadge.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-epic font-bold uppercase tracking-widest bg-emerald-950/90 text-emerald-300 border border-emerald-400/50';
+      } else {
+        outcomeBadge.textContent = 'Pertarungan Tamat • Teruskan Latihan';
+        outcomeBadge.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-epic font-bold uppercase tracking-widest bg-amber-950/90 text-amber-300 border border-amber-400/50';
+      }
+
+      document.getElementById('resultTitle').textContent =
+        session.score >= 800 ? `Lagenda Tercipta, ${currentProfile.name}!` :
+        session.score >= MASTERY_THRESHOLD ? `Syabas, Pahlawan ${currentProfile.name}!` :
+        `Jangan Berputus Asa, ${currentProfile.name}!`;
+
+      document.getElementById('bonusUnlockedToast').classList.toggle('hidden', !newlyUnlockedBonus);
+
+      document.getElementById('resultScore').textContent = session.score;
+      document.getElementById('resultAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('resultMaxCombo').textContent = `x${session.maxCombo}`;
+      document.getElementById('breakdownFirst').textContent = firstCount;
+      document.getElementById('breakdownHint').textContent = hintCount;
+      document.getElementById('breakdownWrong').textContent = wrongCount;
+
+      // Star Rating
+      const stars = session.score >= 850 ? 3 : session.score >= 550 ? 2 : 1;
+      const starContainer = document.getElementById('starRating');
+      starContainer.innerHTML = '';
+      for (let i = 1; i <= 3; i++) {
+        const span = document.createElement('span');
+        span.textContent = '★';
+        span.className = i <= stars ? 'text-amber-400 drop-shadow-[0_0_14px_rgba(251,191,36,0.85)]' : 'text-stone-700';
+        starContainer.appendChild(span);
+      }
+
+      // Semak Jawapan Review List
+      const reviewList = document.getElementById('reviewList');
+      reviewList.innerHTML = '';
+      session.answers.forEach((item, idx) => {
+        const isOk = item.attemptType !== 'wrong';
+        const badgeLabel =
+          item.attemptType === 'firstTry' ? 'Cubaan Pertama (+100)' :
+          item.attemptType === 'withHint' ? 'Dengan Petunjuk (+50)' : 'Perlu Latihan (+0)';
+
+        const div = document.createElement('div');
+        div.className = `rounded-xl p-4 border space-y-2 ${
+          isOk ? 'bg-emerald-950/25 border-emerald-500/35' : 'bg-red-950/25 border-red-500/35'
+        }`;
+        div.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-mono-hud font-bold uppercase ${isOk ? 'text-emerald-300' : 'text-red-300'}">
+              Soalan ${idx + 1} • ${badgeLabel}
+            </span>
+            <span class="text-xs font-bold text-amber-300">Jawapan: <strong class="text-white">${item.correct}</strong></span>
+          </div>
+          <p class="text-sm text-amber-50 font-semibold">${item.filledSentence}</p>
+          <div class="rounded-lg bg-stone-950/75 border border-amber-800/40 p-2.5 text-xs space-y-1">
+            <div class="text-amber-300 font-bold">English Clue: <span class="text-amber-100">${item.englishConjunction}</span></div>
+            <div class="text-amber-100/85">${item.englishSentence}</div>
+          </div>
+          <p class="text-xs text-amber-200/75 leading-relaxed">${item.explanation}</p>
+        `;
+        reviewList.appendChild(div);
+      });
+
+      document.getElementById('replayLevelBtn').onclick = () => startNewLevel(session.level);
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS
+    // =========================================================================
+    const inputNameEl = document.getElementById('inputName');
+    const inputClassEl = document.getElementById('inputClass');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+
+    function validateLoginInputs() {
+      const valid = inputNameEl.value.trim().length >= 2 && inputClassEl.value.trim().length >= 1;
+      loginSubmitBtn.disabled = !valid;
+    }
+
+    inputNameEl.addEventListener('input', validateLoginInputs);
+    inputClassEl.addEventListener('input', validateLoginInputs);
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nameVal = inputNameEl.value.trim();
+      const classVal = inputClassEl.value.trim();
+      const errBox = document.getElementById('loginError');
+
+      if (nameVal.length < 2 || classVal.length < 1) {
+        errBox.textContent = 'Sila masukkan nama murid dan kelas yang lengkap.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      errBox.classList.add('hidden');
+
+      const tempProfile = createEmptyProfile(nameVal, classVal);
+      const existing = await loadProfile(tempProfile.profileId);
+
+      if (existing) {
+        currentProfile = existing;
+      } else {
+        currentProfile = tempProfile;
+        await saveProfile(currentProfile);
+      }
+
+      updateWarriorHud();
+      renderArenaSelectScreen();
+      showScreen('arena');
+    });
+
+    document.getElementById('switchUserBtn').addEventListener('click', () => {
+      currentProfile = null;
+      activeSession = null;
+      bonusTapCount = 0;
+      updateWarriorHud();
+      applyLevelTheme('tahap1');
+      document.getElementById('loginForm').reset();
+      validateLoginInputs();
+      showScreen('login');
+    });
+
+    document.getElementById('resumeBattleBtn').addEventListener('click', resumeActiveBattle);
+    document.getElementById('dismissResumeBtn').addEventListener('click', () => {
+      document.getElementById('resumeBanner').classList.add('hidden');
+    });
+
+    document.getElementById('backToArenasBtn').addEventListener('click', () => {
+      renderArenaSelectScreen();
+      showScreen('arena');
+    });
+
+    document.getElementById('resultArenasBtn').addEventListener('click', () => {
+      renderArenaSelectScreen();
+      showScreen('arena');
+    });
+
+    document.getElementById('nextQuestionBtn').addEventListener('click', advanceQuestion);
+
+    document.getElementById('muteBtn').addEventListener('click', () => {
+      soundMuted = !soundMuted;
+      document.getElementById('soundOnIcon').classList.toggle('hidden', soundMuted);
+      document.getElementById('soundOffIcon').classList.toggle('hidden', !soundMuted);
+    });
+
+    // Hidden Teacher Preview Shortcut: Tap the Bonus Seal Badge 5 times to unlock
+    document.getElementById('bonusSealBadge').addEventListener('click', async () => {
+      if (!currentProfile || isBonusUnlocked(currentProfile)) return;
+      bonusTapCount += 1;
+      if (bonusTapCount >= 5) {
+        currentProfile.bonusForceUnlocked = true;
+        await saveProfile(currentProfile);
+        sfxVictory();
+        renderArenaSelectScreen();
+      }
+    });
+
+    // =========================================================================
+    // 10. ANIMATED SONGKET FILIGREE & FIERY EMBERS CANVAS
+    // =========================================================================
+    const bgCanvas = document.getElementById('bgCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let embers = [];
+    let motifPhase = 0;
+
+    function resizeBgCanvas() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      embers = Array.from({ length: 42 }, () => ({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        r: Math.random() * 2.2 + 0.8,
+        vy: -(Math.random() * 0.65 + 0.25),
+        vx: (Math.random() - 0.5) * 0.4,
+        alpha: Math.random() * 0.65 + 0.2
+      }));
+    }
+
+    function drawSongketDiamond(ctx, cx, cy, size, alpha) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = `rgba(217, 119, 6, ${alpha})`;
+      ctx.lineWidth = 1;
+
+      ctx.beginPath();
+      ctx.moveTo(0, -size);
+      ctx.lineTo(size, 0);
+      ctx.lineTo(0, size);
+      ctx.lineTo(-size, 0);
+      ctx.closePath();
+      ctx.stroke();
+
+      const inner = size * 0.48;
+      ctx.beginPath();
+      ctx.moveTo(0, -inner);
+      ctx.lineTo(inner, 0);
+      ctx.lineTo(0, inner);
+      ctx.lineTo(-inner, 0);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function animateBg() {
+      const w = bgCanvas.width;
+      const h = bgCanvas.height;
+      bgCtx.clearRect(0, 0, w, h);
+
+      // Deep Obsidian & Royal Crimson Gradient
+      const grad = bgCtx.createRadialGradient(w * 0.5, h * 0.3, 30, w * 0.5, h * 0.5, Math.max(w, h) * 0.85);
+      grad.addColorStop(0, 'rgba(127, 29, 29, 0.22)');
+      grad.addColorStop(0.55, 'rgba(20, 12, 9, 0.94)');
+      grad.addColorStop(1, '#0c0806');
+      bgCtx.fillStyle = grad;
+      bgCtx.fillRect(0, 0, w, h);
+
+      // Subtle Repeating Golden Songket Lattice
+      motifPhase += 0.004;
+      const step = 110;
+      const pulseAlpha = 0.07 + Math.sin(motifPhase) * 0.025;
+      for (let x = step / 2; x < w + step; x += step) {
+        for (let y = step / 2; y < h + step; y += step) {
+          drawSongketDiamond(bgCtx, x, y, 36, pulseAlpha);
+        }
+      }
+
+      // Rising Fiery Embers
+      embers.forEach((p) => {
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(p.y * 0.02) * 0.2;
+        if (p.y < -10) {
+          p.y = h + 10;
+          p.x = Math.random() * w;
+        }
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        bgCtx.fillStyle = `rgba(251, 191, 36, ${p.alpha})`;
+        bgCtx.fill();
+      });
+
+      requestAnimationFrame(animateBg);
+    }
+
+    // =========================================================================
+    // 11. GOLDEN CELEBRATION PARTICLES
+    // =========================================================================
+    const celCanvas = document.getElementById('celebrationCanvas');
+    const cCtx = celCanvas.getContext('2d');
+    let celPieces = [];
+    let celAnimId = null;
+
+    function launchCelebration() {
+      celCanvas.width = window.innerWidth;
+      celCanvas.height = window.innerHeight;
+      celCanvas.classList.remove('hidden');
+
+      const colors = ['#fbbf24', '#f59e0b', '#dc2626', '#10b981', '#fef3c7'];
+      celPieces = Array.from({ length: 115 }, () => ({
+        x: Math.random() * celCanvas.width,
+        y: Math.random() * -celCanvas.height * 0.6,
+        w: Math.random() * 9 + 5,
+        h: Math.random() * 5 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3.6 + 2.1,
+        vx: (Math.random() - 0.5) * 2.4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.14
+      }));
+
+      function step() {
+        cCtx.clearRect(0, 0, celCanvas.width, celCanvas.height);
+        let anyVisible = false;
+        celPieces.forEach((p) => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.vrot;
+          if (p.y < celCanvas.height + 20) anyVisible = true;
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.rot);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cCtx.restore();
+        });
+        if (anyVisible) {
+          celAnimId = requestAnimationFrame(step);
+        } else {
+          stopCelebration();
+        }
+      }
+      step();
+    }
+
+    function stopCelebration() {
+      if (celAnimId) cancelAnimationFrame(celAnimId);
+      celAnimId = null;
+      celCanvas.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 12. WINDOW LOAD INITIALIZATION
+    // =========================================================================
+    window.addEventListener('resize', resizeBgCanvas);
+    window.onload = async function () {
+      resizeBgCanvas();
+      animateBg();
+      updateSheetBadge();
+      await initCloudStorage();
+    };
+  </script>
+</body>
+</html>
